@@ -1,0 +1,43 @@
+# Render Blueprint for Karan Bhatia's QA Portfolio
+# Configured as a Render Static Site (free, always-on, zero cold starts — no cron job needed!).
+# Docs: https://render.com/docs/static-sites
+
+services:
+  - type: web
+    name: karan-bhatia-qa-portfolio
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # SPA fallback so React routes always resolve to index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+# ---------------------------------------------------------------------------
+# Optional note on Render Cron Jobs:
+# A Render Static Site NEVER spins down, so this portfolio does NOT need a
+# keep-alive cron job.
+#
+# If you later add a backend Web Service (e.g., for a custom contact-form API
+# or live QA report dashboard) on Render's free tier, uncomment and adapt a
+# cron service below if you want periodic checks:
+#
+# - type: cron
+#   name: portfolio-api-ping
+#   runtime: node
+#   schedule: "*/14 * * * *"
+#   buildCommand: ""
+#   startCommand: "curl -fsS https://your-backend-service.onrender.com/health"
+# ---------------------------------------------------------------------------
