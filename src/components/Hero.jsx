@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import TestSuitePreview from './TestSuitePreview';
 
@@ -75,6 +75,15 @@ export default function Hero() {
             >
               <Linkedin size={15} />
               LinkedIn
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-link"
+            >
+              <Github size={15} />
+              GitHub
             </a>
             <span className="hero-link">
               <MapPin size={15} />

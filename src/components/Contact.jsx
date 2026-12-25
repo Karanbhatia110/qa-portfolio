@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Download, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export default function Contact() {
@@ -68,6 +68,19 @@ export default function Contact() {
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
                 <Linkedin size={16} />
                 Connect on LinkedIn
+              </span>
+              <ArrowUpRight size={16} />
+            </a>
+
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn contact-btn-outline"
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+                <Github size={16} />
+                View GitHub Profile
               </span>
               <ArrowUpRight size={16} />
             </a>

@@ -15,6 +15,7 @@ export const PROFILE = {
     'Detail-oriented and committed to Quality Assurance and test automation.',
   email: 'karanbhatia9780@gmail.com',
   linkedin: 'https://www.linkedin.com/in/karanbhatia110/',
+  github: 'https://github.com/Karanbhatia110',
   resumePath: '/KaranBhatia_QA_Resume.pdf',
   resumeFileName: 'KaranBhatia_QA_Resume.pdf',
 };
