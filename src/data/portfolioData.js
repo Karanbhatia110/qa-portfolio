@@ -31,7 +31,7 @@ export const PROFILE = {
  * 2. Replace the example entry inside `EXPERIENCE_LIST` with your real details
  * 3. Commit & push — Render will automatically rebuild and redeploy.
  */
-export const SHOW_EXPERIENCE = true;
+export const SHOW_EXPERIENCE = false;
 
 export const EXPERIENCE_LIST = [
   {
